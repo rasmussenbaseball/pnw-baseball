@@ -139,7 +139,7 @@ export default function YourTeamSection() {
         </div>
       )}
 
-      {affiliated && canSet && (
+      {affiliated && (
         <div className="mt-4 flex items-center gap-3 rounded-lg border border-amber-200
                         dark:border-amber-700/40 bg-amber-50 dark:bg-amber-900/15 p-3">
           {affiliated.logo_url && (
