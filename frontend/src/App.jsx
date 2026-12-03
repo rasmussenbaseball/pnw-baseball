@@ -8,7 +8,6 @@ import MaintenanceLockout from './components/MaintenanceLockout'
 import GlobalRouteLoader from './components/GlobalRouteLoader'
 import { isDeveloper, COMMITMENT_EDITOR_EMAILS } from './lib/tiers'
 import Header from './components/Header'
-import EmailPrefsPopup from './components/EmailPrefsPopup'
 
 // Sign-in guard for tools that store YOUR OWN data (TrackMan / Rapsodo /
 // Blast / Camp uploads, recruiting boards, favorites). Everything built on
@@ -72,19 +71,12 @@ function RequireAdmin({ children }) {
 // Article-author allowlist — only these emails see the "Articles" item
 // in the Misc dropdown and reach /articles management routes. Public
 // reading at /news stays open to everyone. Owner-only: developers/interns
-// are intentionally NOT granted authoring or email-broadcast access.
+// are intentionally NOT granted authoring access.
 // Mirror ARTICLE_AUTHOR_EMAILS in lib/tiers.js + articles.py.
 export const ARTICLE_AUTHOR_EMAILS = [
   'nate.rasmussen26@gmail.com',
   'pnwcbr@gmail.com',
   'olearyjoe101@gmail.com',
-]
-
-// Email broadcasts stay owner-only — stricter than article authoring.
-// Mirror _BROADCAST_OWNER_EMAILS in email_broadcasts.py + lib/tiers.js.
-export const BROADCAST_OWNER_EMAILS = [
-  'nate.rasmussen26@gmail.com',
-  'pnwcbr@gmail.com',
 ]
 
 function RequireEmail({ emails, children }) {
@@ -100,10 +92,6 @@ function RequireEmail({ emails, children }) {
 
 function RequireArticleAuthor({ children }) {
   return <RequireEmail emails={ARTICLE_AUTHOR_EMAILS}>{children}</RequireEmail>
-}
-
-function RequireBroadcastOwner({ children }) {
-  return <RequireEmail emails={BROADCAST_OWNER_EMAILS}>{children}</RequireEmail>
 }
 
 // Loading screen shown while the lazy-loaded GM chunk is downloading.
@@ -223,8 +211,6 @@ const NewsCommitments = lazyWithRetry(() => import('./pages/NewsCommitments'))
 const GraphicsHub = lazyWithRetry(() => import('./pages/GraphicsHub'))
 const ArticlesList = lazyWithRetry(() => import('./pages/portal/ArticlesList'))
 const ArticleEditor = lazyWithRetry(() => import('./pages/portal/ArticleEditor'))  // author-only, react-markdown
-const EmailComposer = lazyWithRetry(() => import('./pages/portal/EmailComposer'))  // author-only, react-markdown
-const Unsubscribe = lazyWithRetry(() => import('./pages/Unsubscribe'))
 const Account = lazyWithRetry(() => import('./pages/Account'))
 const Terms = lazyWithRetry(() => import('./pages/Terms'))
 const Privacy = lazyWithRetry(() => import('./pages/Privacy'))
@@ -332,7 +318,6 @@ export default function App() {
       : 'bg-nw-cream dark:bg-gray-900'
     }`}>
       {!isPortal && !isGm && !isKcourt && <Header />}
-      <EmailPrefsPopup />
       <RouteContainer isPortal={isPortal} isGm={isGm} isKcourt={isKcourt}>
         <Suspense fallback={<div className="min-h-[60vh]" />}>
         <Routes>
@@ -501,9 +486,6 @@ export default function App() {
           <Route path="/articles/new" element={<RequireArticleAuthor><ArticleEditor /></RequireArticleAuthor>} />
           <Route path="/articles/edit/:id" element={<RequireArticleAuthor><ArticleEditor /></RequireArticleAuthor>} />
 
-          {/* Email broadcasts (author-allowlist only) + public unsubscribe page */}
-          <Route path="/broadcasts" element={<RequireBroadcastOwner><EmailComposer /></RequireBroadcastOwner>} />
-          <Route path="/unsubscribe" element={<Unsubscribe />} />
 
           {/* "My Account" — sign-in required */}
           <Route path="/account" element={<RequireSignIn><Account /></RequireSignIn>} />

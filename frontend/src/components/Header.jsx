@@ -2,7 +2,7 @@ import { useState, useRef, useEffect, useCallback } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { divisionBadgeClass } from '../utils/stats'
 import { useAuth } from '../context/AuthContext'
-import { DEVELOPER_EMAILS, ARTICLE_AUTHOR_EMAILS, BROADCAST_OWNER_EMAILS, COMMITMENT_EDITOR_EMAILS, isAdminEmail } from '../lib/tiers'
+import { DEVELOPER_EMAILS, ARTICLE_AUTHOR_EMAILS, COMMITMENT_EDITOR_EMAILS, isAdminEmail } from '../lib/tiers'
 import { CURRENT_SEASON, PROJECTION_SEASON } from '../lib/seasons'
 
 // ─── Navigation structure ───
@@ -124,14 +124,10 @@ const NAV = [
         desc: 'The site, the build, the stat glossary, the run environments' },
       { to: '/graphics-hub', label: 'Graphics',
         desc: 'Pick from every social-media graphic generator on the site' },
-      // Authoring tools — articles are limited to ARTICLE_AUTHOR_EMAILS,
-      // email blasts to the stricter owner-only BROADCAST_OWNER_EMAILS.
+      // Authoring tools — articles are limited to ARTICLE_AUTHOR_EMAILS.
       { to: '/articles', label: 'Write Articles',
         desc: 'Draft, edit, and publish site articles',
         requireEmail: ARTICLE_AUTHOR_EMAILS },
-      { to: '/broadcasts', label: 'Email Broadcasts',
-        desc: 'Compose and send to opted-in subscribers',
-        requireEmail: BROADCAST_OWNER_EMAILS },
       // Dev tools — visible to site developers + interns (DEVELOPER_EMAILS).
       { to: '/commitment-editor', label: 'Commitment Editor',
         desc: 'Search an NWAC or transfer player and update / undo their commitment, live',

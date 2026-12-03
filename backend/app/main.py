@@ -41,8 +41,6 @@ from .api.team_stats import router as team_stats_router
 from .api.all_conference import router as all_conference_router
 from .api.coaching_tools import router as coaching_tools_router
 from .api.articles import router as articles_router
-from .api.email_prefs import router as email_prefs_router
-from .api.email_broadcasts import router as email_broadcasts_router
 from .api.account import router as account_router
 from .api.summer import router as summer_router
 from .api.player_comps import router as player_comps_router
@@ -109,8 +107,6 @@ app.include_router(team_stats_router, prefix="/api/v1")
 app.include_router(all_conference_router, prefix="/api/v1")
 app.include_router(coaching_tools_router, prefix="/api/v1")
 app.include_router(articles_router, prefix="/api/v1")
-app.include_router(email_prefs_router, prefix="/api/v1")
-app.include_router(email_broadcasts_router, prefix="/api/v1")
 app.include_router(account_router, prefix="/api/v1")
 app.include_router(summer_router, prefix="/api/v1")
 app.include_router(player_comps_router, prefix="/api/v1")

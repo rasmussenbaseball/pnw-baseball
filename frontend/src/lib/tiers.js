@@ -5,7 +5,7 @@
 //
 // Frontend lists are for UI only. The backend mirrors each one
 // (_tier_allowlist.py DEVELOPER_EMAILS / COMMITMENT_EDITOR_EMAILS,
-// articles.py authors, email_broadcasts.py owners) and enforces them.
+// articles.py authors) and enforces them.
 
 // ──────────────────────────────────────────────────────────────
 // Developer allowlist
@@ -67,13 +67,6 @@ export const ARTICLE_AUTHOR_EMAILS = [
   'nate.rasmussen26@gmail.com',
   'pnwcbr@gmail.com',
   'olearyjoe101@gmail.com',
-]
-
-// Email broadcasts stay owner-only — a stricter list than article
-// authors. Mirror _BROADCAST_OWNER_EMAILS in email_broadcasts.py.
-export const BROADCAST_OWNER_EMAILS = [
-  'nate.rasmussen26@gmail.com',
-  'pnwcbr@gmail.com',
 ]
 
 export function isArticleAuthor(email) {

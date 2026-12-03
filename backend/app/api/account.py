@@ -1,8 +1,7 @@
 """
 "My Account" endpoints.
 
-Account metadata that doesn't have a more specific home. Email preferences
-live in api/email_prefs.py. There are no paid tiers (September 2026): the
+Account metadata that doesn't have a more specific home. There are no paid tiers (September 2026): the
 only access distinction on the site is the developer allowlist, which
 /me/access reports so the frontend can show internal tools.
 """

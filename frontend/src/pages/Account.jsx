@@ -4,96 +4,24 @@
 //   • Account email
 //   • Appearance (theme)
 //   • Your team (highlights that team's players site-wide, seeds the portal)
-//   • Email-preferences toggles (the same 3 lists the popup uses)
-//
-// Saving the preferences goes through the existing /email-preferences/me
-// PUT endpoint, so changes here suppress the popup automatically (it
-// only shows when the user has no row, and saving here creates the row).
 
-import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { useAuth } from '../context/AuthContext'
 import { useTheme } from '../context/ThemeContext'
 import YourTeamSection from '../components/YourTeamSection'
 
-const API_BASE = '/api/v1'
-
-function authHeaders(session) {
-  if (!session?.access_token) return {}
-  return { Authorization: `Bearer ${session.access_token}` }
-}
-
 export default function Account() {
-  const { user, session, loading: authLoading } = useAuth()
+  const { user, loading: authLoading } = useAuth()
   const { theme, resolvedTheme, setTheme } = useTheme()
-
-  // Email preferences state
-  const [news, setNews] = useState(false)
-  const [promos, setPromos] = useState(false)
-  const [updates, setUpdates] = useState(false)
-  const [prefsLoaded, setPrefsLoaded] = useState(false)
-
-  // Save UI
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState(null)
-  const [savedAt, setSavedAt] = useState(null)
-
-  // Load email prefs on mount.
-  useEffect(() => {
-    if (!session) return
-    let alive = true
-
-    fetch(`${API_BASE}/email-preferences/me`, { headers: authHeaders(session) })
-      .then(r => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
-      .then(d => {
-        if (!alive) return
-        const p = d.preferences
-        if (p) {
-          setNews(!!p.subscribed_news)
-          setPromos(!!p.subscribed_promos)
-          setUpdates(!!p.subscribed_updates)
-        } else {
-          // New users default ON — most people who reach this page are
-          // here to opt in, not out. They can uncheck what they don't want.
-          setNews(true); setPromos(true); setUpdates(true)
-        }
-        setPrefsLoaded(true)
-      })
-      .catch(() => { if (alive) setPrefsLoaded(true) })
-
-    return () => { alive = false }
-  }, [session])
 
   if (authLoading) return <PageShell><div className="text-gray-500 animate-pulse">Loading…</div></PageShell>
   if (!user) return <Navigate to="/login" replace />
-
-  async function save() {
-    if (saving) return
-    setSaving(true); setError(null); setSavedAt(null)
-    try {
-      const res = await fetch(`${API_BASE}/email-preferences/me`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json', ...authHeaders(session) },
-        body: JSON.stringify({
-          subscribed_news: news,
-          subscribed_promos: promos,
-          subscribed_updates: updates,
-        }),
-      })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      setSavedAt(Date.now())
-    } catch (e) {
-      setError(e.message || 'Could not save preferences')
-    } finally {
-      setSaving(false)
-    }
-  }
 
   return (
     <PageShell>
       <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 mb-1">My Account</h1>
       <p className="text-sm text-gray-500 dark:text-gray-400 mb-6">
-        Manage your appearance, your team, and how we email you.
+        Manage your appearance and your team.
       </p>
 
       {/* ─── Account block ─── */}
@@ -150,65 +78,6 @@ export default function Account() {
       <YourTeamSection />
 
 
-      {/* ─── Email preferences block ─── */}
-      <Section
-        title="Email preferences"
-        right={
-          savedAt && !error && (
-            <span className="text-[11px] font-semibold text-emerald-600 uppercase tracking-wider">
-              Saved
-            </span>
-          )
-        }
-      >
-        {!prefsLoaded ? (
-          <div className="text-sm text-gray-400 animate-pulse">Loading…</div>
-        ) : (
-          <>
-            <p className="text-xs text-gray-500 mb-3">
-              Pick what you want. Unsubscribe any time.
-            </p>
-            <div className="space-y-2.5 mb-4">
-              <Choice
-                checked={news}
-                onChange={setNews}
-                title="Newsletter"
-                desc="Weekly-ish content, articles, and recaps from around PNW baseball."
-              />
-              <Choice
-                checked={updates}
-                onChange={setUpdates}
-                title="Site announcements"
-                desc="New features, big additions, occasional behind-the-scenes notes."
-              />
-              <Choice
-                checked={promos}
-                onChange={setPromos}
-                title="Promotions"
-                desc="Occasional heads-ups about new tools and partner offers."
-              />
-            </div>
-
-            {error && (
-              <div className="bg-rose-50 border border-rose-200 text-rose-700 text-xs px-3 py-2 rounded mb-3">
-                {error}
-              </div>
-            )}
-
-            <div className="flex items-center justify-end">
-              <button
-                onClick={save}
-                disabled={saving}
-                className="px-4 py-2 text-sm font-bold uppercase tracking-wider rounded
-                           bg-nw-teal text-white hover:bg-nw-teal-dark
-                           disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {saving ? 'Saving…' : 'Save preferences'}
-              </button>
-            </div>
-          </>
-        )}
-      </Section>
     </PageShell>
   )
 }
@@ -301,26 +170,5 @@ function IconMoon() {
   )
 }
 
-function Choice({ checked, onChange, title, desc }) {
-  return (
-    <label className={`flex items-start gap-3 p-3 rounded-lg border cursor-pointer
-                       transition-colors ${
-                         checked
-                           ? 'border-nw-teal bg-nw-teal/5 dark:bg-nw-teal/15'
-                           : 'border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:bg-gray-50 dark:hover:bg-gray-700/40'
-                       }`}>
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 h-4 w-4 accent-nw-teal cursor-pointer shrink-0"
-      />
-      <div className="min-w-0">
-        <div className="text-sm font-bold text-gray-900 dark:text-gray-100">{title}</div>
-        <p className="text-[12px] text-gray-500 dark:text-gray-400 leading-snug mt-0.5">{desc}</p>
-      </div>
-    </label>
-  )
-}
 
 

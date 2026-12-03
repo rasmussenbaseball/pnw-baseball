@@ -15,8 +15,6 @@ import { supabase } from '../lib/supabase'
  *   - developer accounts  → pass through, see the full site
  *   - everyone else       → full-screen lockout, no navigation
  *   - /login, /auth       → always reachable so a developer can sign in
- *   - /unsubscribe        → reachable too, since people may click
- *                            email links during the window
  *
  * Doesn't affect the API at all; only the SPA shell renders the overlay.
  */
@@ -32,8 +30,7 @@ export default function MaintenanceLockout({ children }) {
 
   if (
     location.pathname.startsWith('/auth') ||
-    location.pathname.startsWith('/login') ||
-    location.pathname.startsWith('/unsubscribe')
+    location.pathname.startsWith('/login')
   ) {
     return children
   }

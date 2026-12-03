@@ -262,7 +262,7 @@ function BehindTheCurtainSection() {
           The entire site (frontend, backend, database, scrapers, advanced-stats engine) was originally built by one person working with Claude, Anthropic's AI coding assistant. Claude wrote the implementation; the creator set the vision, design, data validation, and quality control. Every formula, every UI choice, every scraper edge case was reviewed by someone who has spent years around the players these stats are measuring.
         </P>
         <P>
-          The site went from zero to a working leaderboard on March 30, 2026. Since then it has added per-plate-appearance play-by-play, Baseball Savant-style percentiles, a coaching/scouting portal, an article system, a JUCO transfer tracker, full email broadcasts, and dozens of other features. Today the site updates itself automatically, with a few site helpers handling articles and commitment updates.
+          The site went from zero to a working leaderboard on March 30, 2026. Since then it has added per-plate-appearance play-by-play, Baseball Savant-style percentiles, a coaching/scouting portal, an article system, a JUCO transfer tracker, and dozens of other features. Today the site updates itself automatically, with a few site helpers handling articles and commitment updates.
         </P>
       </Card>
 
