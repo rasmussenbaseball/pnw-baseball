@@ -2,7 +2,7 @@
 //
 // Sections (in order):
 //   1. Hero stats   - big "wow" counters pulled from /site-stats
-//   2. About the site - anonymous, free forever
+//   2. About the site - free forever, how it runs (automated + site helpers)
 //   3. Behind the   - how the site was built (tech stack, LOC chart, data pipeline)
 //      Curtain
 //   4. Coverage     - teams + data sources
@@ -192,7 +192,7 @@ function HeroStats({ siteStats }) {
 
 
 // ============================================================
-// ABOUT THE SITE — anonymous, free, and staying that way
+// ABOUT THE SITE — free, automated, and how it runs
 // ============================================================
 function SiteSection() {
   return (
@@ -219,13 +219,23 @@ function SiteSection() {
       </Card>
 
       <Card
-        title="Who runs this"
-        subtitle="An independent, anonymous project"
+        title="How the site runs"
+        subtitle="Automated, with a few site helpers"
       >
         <P>
-          NW Baseball Stats is run anonymously as an independent project. It is not affiliated with the
-          NCAA, the NAIA, the NWAC, any school, any league, or any professional organization, and it
-          represents no one's views but its own. It exists to close the analytics gap between MLB-level
+          NW Baseball Stats updates itself. Every stat, leaderboard, standing, percentile, projection,
+          award list, and graphic on the site is collected and computed automatically by code and AI tools
+          from public box scores and play-by-play. No one hand-picks results or adjusts the numbers; manual
+          fixes only correct data errors, like a misspelled name or a box score posted twice.
+        </P>
+        <P>
+          A few site helpers keep things running. They write articles and keep commitment and transfer
+          information current. The site's social media is built to run automatically too, with only rare
+          human intervention.
+        </P>
+        <P>
+          The site is independent. It is not affiliated with the NCAA, the NAIA, the NWAC, any school, any
+          league, or any professional organization. It exists to close the analytics gap between MLB-level
           data and Pacific Northwest college baseball: the same advanced metrics that FanGraphs, Baseball
           Reference, and Baseball Savant make trivial at the big-league level were essentially nonexistent
           for D2, D3, NAIA, and JUCO programs in this region.
@@ -254,12 +264,12 @@ function BehindTheCurtainSection() {
 
   return (
     <div>
-      <Card title="How This Was Built" subtitle="One person and one AI">
+      <Card title="How This Was Built" subtitle="Built by one person and one AI">
         <P>
-          The entire site (frontend, backend, database, scrapers, advanced-stats engine) was built collaboratively by one person and Claude, Anthropic's AI coding assistant. Claude handles implementation; the human drives vision, design, data validation, and quality control. Every formula, every UI choice, every scraper edge case was reviewed by someone who has spent years around the players these stats are measuring.
+          The entire site (frontend, backend, database, scrapers, advanced-stats engine) was originally built by one person working with Claude, Anthropic's AI coding assistant. Claude wrote the implementation; the creator set the vision, design, data validation, and quality control. Every formula, every UI choice, every scraper edge case was reviewed by someone who has spent years around the players these stats are measuring.
         </P>
         <P>
-          The site went from zero to a working leaderboard on March 30, 2026. Since then it has added per-plate-appearance play-by-play, Baseball Savant-style percentiles, a coaching/scouting portal, an article system, a JUCO transfer tracker, full email broadcasts, and dozens of other features. All while staying a one-person operation.
+          The site went from zero to a working leaderboard on March 30, 2026. Since then it has added per-plate-appearance play-by-play, Baseball Savant-style percentiles, a coaching/scouting portal, an article system, a JUCO transfer tracker, full email broadcasts, and dozens of other features. Today the site updates itself automatically, with a few site helpers handling articles and commitment updates.
         </P>
       </Card>
 
