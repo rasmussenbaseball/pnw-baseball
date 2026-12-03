@@ -124,8 +124,6 @@ const NAV = [
         desc: 'The site, the build, the stat glossary, the run environments' },
       { to: '/graphics-hub', label: 'Graphics',
         desc: 'Pick from every social-media graphic generator on the site' },
-      { to: '/feature-request', label: 'Request a Feature',
-        desc: 'Submit ideas and feedback' },
       // Authoring tools — articles are limited to ARTICLE_AUTHOR_EMAILS,
       // email blasts to the stricter owner-only BROADCAST_OWNER_EMAILS.
       { to: '/articles', label: 'Write Articles',

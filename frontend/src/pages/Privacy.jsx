@@ -3,7 +3,6 @@
 // professional review before relying on it.
 
 const EFFECTIVE = 'June 22, 2026'
-const CONTACT = 'info@nwbaseballstats.com'
 
 function Section({ title, children }) {
   return (
@@ -98,9 +97,7 @@ export default function Privacy() {
 
         <Section title="Your choices and rights">
           <p>
-            You can review or update your account information, or request that
-            we delete your account at any time. To make a request, email{' '}
-            <a href={`mailto:${CONTACT}`} className="text-nw-teal dark:text-teal-400 font-semibold hover:underline">{CONTACT}</a>.
+            You can review or update your account information from the Account page at any time.
             Depending on where you live, you may have additional rights over your personal information.
           </p>
         </Section>
@@ -108,8 +105,7 @@ export default function Privacy() {
         <Section title="Children&rsquo;s privacy">
           <p>
             The Service is not directed to children under 13, and we do not knowingly collect personal
-            information from them. If you believe a child has provided us information, please contact us
-            and we will delete it.
+            information from them.
           </p>
         </Section>
 
@@ -120,12 +116,6 @@ export default function Privacy() {
           </p>
         </Section>
 
-        <Section title="Contact">
-          <p>
-            Questions about your privacy? Email{' '}
-            <a href={`mailto:${CONTACT}`} className="text-nw-teal dark:text-teal-400 font-semibold hover:underline">{CONTACT}</a>.
-          </p>
-        </Section>
       </div>
     </div>
   )

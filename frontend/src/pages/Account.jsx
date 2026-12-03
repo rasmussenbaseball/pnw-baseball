@@ -166,8 +166,7 @@ export default function Account() {
         ) : (
           <>
             <p className="text-xs text-gray-500 mb-3">
-              Pick what you want. We email from{' '}
-              <span className="font-mono">info@nwbaseballstats.com</span>. Unsubscribe any time.
+              Pick what you want. Unsubscribe any time.
             </p>
             <div className="space-y-2.5 mb-4">
               <Choice

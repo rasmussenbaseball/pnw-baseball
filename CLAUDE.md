@@ -59,7 +59,7 @@ pnw-baseball/
 │   │   │   ├── pitch_level.py    # PBP-derived player stat cards   (June 2026 split from routes.py —
 │   │   │   ├── grid.py           # image proxy + PNW Grid           these import helpers FROM routes.py;
 │   │   │   ├── summer_leaderboards.py  # summer stat leaders        routes.py never imports them back,
-│   │   │   ├── feature_requests.py     # feedback submit/list       so there are no circular imports)
+│   │   │   │                           # (feature_requests.py removed Dec 2026)   so there are no circular imports)
 │   │   │   ├── recruiting.py     # recruiting guide/breakdown, NWAC advancement
 │   │   │   ├── team_stats.py     # team aggregates + opponent trends
 │   │   │   ├── all_conference.py # all-conference generator + league constants

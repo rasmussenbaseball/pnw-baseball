@@ -345,7 +345,7 @@ export default function EmailComposer() {
                 <div className="flex items-center gap-2 mt-2 mb-5 pb-4 border-b border-gray-100 text-[11px]">
                   <span className="uppercase tracking-wider text-gray-400">From</span>
                   <span className="font-semibold text-gray-700">
-                    NW Baseball Stats &lt;info@nwbaseballstats.com&gt;
+                    NW Baseball Stats &lt;no-reply@nwbaseballstats.com&gt;
                   </span>
                   <span className="text-gray-300">·</span>
                   <span className="uppercase tracking-wider text-gray-400">To</span>
@@ -444,7 +444,7 @@ function EmailPreview({ subject, bodyMd, authorEmail, audienceLabel, audienceCou
   return (
     <article>
       <div className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-nw-teal mb-3">
-        From info@nwbaseballstats.com → {audienceLabel}{audienceCount != null ? ` (${audienceCount})` : ''}
+        From NW Baseball Stats → {audienceLabel}{audienceCount != null ? ` (${audienceCount})` : ''}
       </div>
       <h1 className="text-2xl sm:text-3xl font-extrabold text-gray-900 leading-tight">
         {subject || <span className="text-gray-300">Subject line</span>}

@@ -103,15 +103,6 @@ function LockoutScreen({ user }) {
           )}
         </div>
 
-        <div className="mt-8 pt-4 border-t border-white/10 text-xs text-white/55">
-          Questions? Email{' '}
-          <a
-            href="mailto:info@nwbaseballstats.com"
-            className="underline-offset-4 hover:underline"
-          >
-            info@nwbaseballstats.com
-          </a>
-        </div>
       </div>
     </div>
   )

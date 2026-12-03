@@ -12,7 +12,6 @@
 // No "Site Updates" section here anymore; updates live elsewhere.
 
 import { useState, useEffect } from 'react'
-import { Link } from 'react-router-dom'
 import { CURRENT_SEASON } from '../lib/seasons'
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer,
@@ -239,12 +238,6 @@ function SiteSection() {
           data and Pacific Northwest college baseball: the same advanced metrics that FanGraphs, Baseball
           Reference, and Baseball Savant make trivial at the big-league level were essentially nonexistent
           for D2, D3, NAIA, and JUCO programs in this region.
-        </P>
-        <P>
-          Questions, corrections, or ideas: email{' '}
-          <a href="mailto:info@nwbaseballstats.com" className="text-nw-teal hover:underline">info@nwbaseballstats.com</a>{' '}
-          or use the{' '}
-          <Link to="/feature-request" className="text-nw-teal hover:underline">feature request</Link> page.
         </P>
       </Card>
     </div>

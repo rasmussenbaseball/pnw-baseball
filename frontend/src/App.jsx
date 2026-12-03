@@ -246,7 +246,6 @@ const AllConferenceGenerator = lazyWithRetry(() => import('./pages/AllConference
 const AuthPage = lazyWithRetry(() => import('./pages/AuthPage'))
 const ResetPassword = lazyWithRetry(() => import('./pages/ResetPassword'))
 const FavoritesPage = lazyWithRetry(() => import('./pages/FavoritesPage'))
-const FeatureRequest = lazyWithRetry(() => import('./pages/FeatureRequest'))
 const PlayerGraphic = lazyWithRetry(() => import('./pages/PlayerGraphic'))
 const ConferenceStandingsGraphic = lazyWithRetry(() => import('./pages/ConferenceStandingsGraphic'))
 const AllConferenceGraphic = lazyWithRetry(() => import('./pages/AllConferenceGraphic'))
@@ -539,7 +538,6 @@ export default function App() {
           <Route path="/series-recap" element={<SeriesRecapGraphic />} />
           <Route path="/tournament-bracket" element={<TournamentBracketGraphic />} />
           <Route path="/daily-recap" element={<DailyRecapGraphic />} />
-          <Route path="/feature-request" element={<FeatureRequest />} />
           <Route path="/kcourt" element={<KangarooCourt />} />
           <Route path="/player-pages" element={<PlayerGraphic />} />
           <Route path="/conference-standings" element={<ConferenceStandingsGraphic />} />
@@ -624,7 +622,6 @@ export default function App() {
                 <Link to="/about" className="block text-xs text-white/80 hover:text-white transition-colors">About</Link>
                 <a href="/about#behind" className="block text-xs text-white/80 hover:text-white transition-colors">Behind the Curtain</a>
                 <a href="/about#glossary" className="block text-xs text-white/80 hover:text-white transition-colors">Stat Glossary</a>
-                <Link to="/feature-request" className="block text-xs text-white/80 hover:text-white transition-colors">Feedback</Link>
               </div>
             </div>
 

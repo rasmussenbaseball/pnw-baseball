@@ -75,11 +75,6 @@ function CrashFallback({ error }) {
         <h1 className="text-2xl font-bold text-nw-teal dark:text-gray-100 mb-2">Something went wrong</h1>
         <p className="text-gray-600 mb-6">
           We hit an unexpected error and have been notified. Try reloading the page.
-          If it keeps happening,{' '}
-          <a href="/feature-request" className="text-nw-teal underline hover:text-nw-teal-dark">
-            let us know
-          </a>{' '}
-          so we can take a look.
         </p>
         <button
           onClick={() => window.location.reload()}

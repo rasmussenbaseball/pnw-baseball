@@ -4,7 +4,6 @@
 // professional review before relying on it.
 
 const EFFECTIVE = 'June 22, 2026'
-const CONTACT = 'info@nwbaseballstats.com'
 
 function Section({ title, children }) {
   return (
@@ -119,12 +118,6 @@ export default function Terms() {
           </p>
         </Section>
 
-        <Section title="11. Contact">
-          <p>
-            Questions about these Terms? Email{' '}
-            <a href={`mailto:${CONTACT}`} className="text-nw-teal dark:text-teal-400 font-semibold hover:underline">{CONTACT}</a>.
-          </p>
-        </Section>
       </div>
     </div>
   )

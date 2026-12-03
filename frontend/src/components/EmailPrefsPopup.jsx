@@ -162,7 +162,7 @@ export default function EmailPrefsPopup() {
         </div>
 
         <p className="text-[10px] text-gray-400 dark:text-gray-500 mt-3 text-center">
-          We'll only email what you ask for, from info@nwbaseballstats.com.
+          We'll only email what you ask for.
         </p>
       </div>
     </div>

@@ -16,8 +16,8 @@ than N individual API calls.
 
 Env vars:
   RESEND_API_KEY    — API key from resend.com → API Keys
-  EMAIL_FROM        — "Display Name <info@nwbaseballstats.com>"
-                      defaults to "NW Baseball Stats <info@nwbaseballstats.com>"
+  EMAIL_FROM        — "Display Name <no-reply@nwbaseballstats.com>"
+                      defaults to "NW Baseball Stats <no-reply@nwbaseballstats.com>"
   SITE_URL          — base URL for unsubscribe links (defaults to
                       https://nwbaseballstats.com)
 """
@@ -41,7 +41,7 @@ def _site_url() -> str:
 
 
 def _from_address() -> str:
-    return os.getenv("EMAIL_FROM", "NW Baseball Stats <info@nwbaseballstats.com>")
+    return os.getenv("EMAIL_FROM", "NW Baseball Stats <no-reply@nwbaseballstats.com>")
 
 
 def _api_key() -> str:
